@@ -22,7 +22,7 @@ import re
 import sys
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 RULES_SECTIONS = ["## Visual", "## Image", "## Voice", "## Sources"]
 WEB_SUFFIXES = {".html", ".htm", ".css", ".svg"}
 GENERIC_FAMILIES = {
@@ -47,6 +47,8 @@ SVG_COLOUR_ATTRS = ("fill", "stroke", "stop-color", "color", "flood-color", "lig
 HEX_RE = re.compile(r"#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![0-9a-zA-Z])")
 RGB_RE = re.compile(r"rgba?\(\s*([\d.]+%?)[\s,]+([\d.]+%?)[\s,]+([\d.]+%?)", re.I)
 HSL_RE = re.compile(r"hsla?\(\s*([\d.]+)(?:deg)?[\s,]+([\d.]+)%[\s,]+([\d.]+)%", re.I)
+VAR_RE = re.compile(r"var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*))?\)")
+CUSTOM_PROP_RE = re.compile(r"(?<![\w-])(--[\w-]+)\s*:\s*([^;}{]+)")
 
 
 # ---------- where brands live ----------
@@ -210,6 +212,36 @@ def colours_in(value):
         yield m.start(), m.group(0), None
 
 
+def custom_properties(css_texts):
+    """Collect every definition of each CSS custom property (--name: value) in a file."""
+    found = {}
+    for css in css_texts:
+        for m in CUSTOM_PROP_RE.finditer(css):
+            found.setdefault(m.group(1), []).append(m.group(2).strip())
+    return found
+
+
+def resolve_vars(value, custom, depth=5, limit=20):
+    """Expand var(--name, fallback) into every value it can take: each definition, else the fallback.
+
+    A var() with no definition and no fallback becomes empty, so it is never reported as a font or size.
+    """
+    out = [value]
+    for _ in range(depth):
+        nxt = []
+        for v in out:
+            m = VAR_RE.search(v)
+            if not m:
+                nxt.append(v)
+                continue
+            options = custom.get(m.group(1)) or [(m.group(2) or "").strip()]
+            nxt.extend(v[:m.start()] + o + v[m.end():] for o in options)
+        if nxt == out:
+            break
+        out = nxt[:limit]
+    return out
+
+
 def line_of(text, offset):
     return text.count("\n", 0, offset) + 1
 
@@ -261,16 +293,22 @@ def check_file(path, tokens, report_all=False):
             elif tokens["colours"] and not any(close(rgb, c) for c in tokens["colours"].values()):
                 flag(base + off, "colour", found, "not in the brand palette (%s)" % rgb_to_hex(rgb))
 
-    for base, css in css_regions(text, suffix):
+    regions = list(css_regions(text, suffix))
+    custom = custom_properties(css for _, css in regions)
+    for base, css in regions:
         for m in re.finditer(r"(?<![\w-])%s\s*:\s*([^;}{]+)" % COLOUR_PROPS, css, flags=re.I):
             check_colour_value(base + m.start(1), m.group(1))
         for m in re.finditer(r"(?<![\w-])--[\w-]+\s*:\s*([^;}{]+)", css):
             check_colour_value(base + m.start(1), m.group(1))
         for m in re.finditer(r"(?<![\w-])font-family\s*:\s*([^;}{]+)", css, flags=re.I):
-            check_fonts(base + m.start(1), m.group(1), allowed_fonts, flag, report_all)
-        for m in re.finditer(r"(?<![\w-])font-size\s*:\s*([\d.]+)(px|rem)\b", css, flags=re.I):
-            px = float(m.group(1)) * (PX_PER_REM if m.group(2).lower() == "rem" else 1)
-            check_size(base + m.start(1), m.group(1) + m.group(2), px, tokens, flag, report_all)
+            for value in resolve_vars(m.group(1), custom):
+                check_fonts(base + m.start(1), value, allowed_fonts, flag, report_all)
+        for m in re.finditer(r"(?<![\w-])font-size\s*:\s*([^;}{]+)", css, flags=re.I):
+            for value in resolve_vars(m.group(1), custom):
+                size = re.match(r"\s*([\d.]+)(px|rem)\b", value, flags=re.I)
+                if size:
+                    px = float(size.group(1)) * (PX_PER_REM if size.group(2).lower() == "rem" else 1)
+                    check_size(base + m.start(1), size.group(1) + size.group(2), px, tokens, flag, report_all)
 
     if suffix in (".svg", ".html", ".htm"):
         for base, value in svg_attr_values(text, SVG_COLOUR_ATTRS):
@@ -291,6 +329,8 @@ def check_fonts(offset, value, allowed, flag, report_all=False):
         return
     for part in value.split(","):
         name = part.strip().strip("'\"").strip()
+        if name.lower().startswith("var("):
+            continue
         if name and name.lower() not in GENERIC_FAMILIES and name.lower() not in allowed:
             flag(offset, "font", name, "font not in the brand's type", name)
 
@@ -418,6 +458,11 @@ def main(argv=None):
             print(pointer_line(a.brand, home))
         return 0
     if a.cmd == "check":
+        files = list(web_files(a.paths))
+        if not files:
+            msg = "Nothing to check: no HTML, CSS or SVG files found at %s." % ", ".join(a.paths)
+            print(json.dumps({"error": msg, "files": 0}, indent=2) if a.json else msg)
+            return 2
         name, how = pick_brand(a.brand, home, Path(a.paths[0]).parent if Path(a.paths[0]).is_file() else a.paths[0])
         if not name:
             print("No brand to check against: %s. Name one with --brand." % how)
@@ -427,7 +472,6 @@ def main(argv=None):
             print("Brand '%s' has no tokens.json in %s" % (name, home / name))
             return 2
         tokens = load_tokens(tokens_file)
-        files = list(web_files(a.paths))
         issues = [i for f in files for i in check_file(f, tokens)]
         if a.json:
             print(json.dumps({"brand": name, "chosen_by": how, "files": len(files), "issues": issues}, indent=2))

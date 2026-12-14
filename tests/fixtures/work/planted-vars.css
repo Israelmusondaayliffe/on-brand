@@ -1,0 +1,3 @@
+:root { --font-body: "Comic Sans MS", serif; --size-note: 13px; --size-body: 16px; }
+body { font-family: var(--font-body); font-size: var(--size-body); }
+.note { font-size: var(--size-note); font-family: var(--not-set, Georgia), sans-serif; }

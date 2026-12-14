@@ -74,8 +74,13 @@ with tempfile.TemporaryDirectory() as tmp:
     with contextlib.redirect_stdout(io.StringIO()):
         clean_rc = on_brand.main(["--home", str(HOME), "check", str(WORK / "clean.css"), "--brand", "mono-studio"])
         planted_rc = on_brand.main(["--home", str(HOME), "check", str(WORK), "--brand", "mono-studio", "--json"])
+        missing_rc = on_brand.main(["--home", str(HOME), "check", str(tmp / "missing.html"), "--brand", "mono-studio"])
+        (tmp / "empty").mkdir()
+        empty_rc = on_brand.main(["--home", str(HOME), "check", str(tmp / "empty"), "--brand", "mono-studio"])
     test("cli clean exit 0", clean_rc == 0)
     test("cli planted exit 1", planted_rc == 1)
+    test("cli missing file exit 2", missing_rc == 2)
+    test("cli folder with no web files exit 2", empty_rc == 2)
 
 # 7. Plugin files: both manifests agree, every skill has a SKILL.md with name and description.
 cl = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text())

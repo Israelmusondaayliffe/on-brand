@@ -1,6 +1,6 @@
 {
   "name": "on-brand",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Capture or build a brand, keep its visual, image and voice rules, write image prompts from them, and check work against them. Several brands, kept in one folder per user.",
   "author": { "name": "Israel Ayliffe" },
   "homepage": "https://github.com/Israelmusondaayliffe/on-brand",
