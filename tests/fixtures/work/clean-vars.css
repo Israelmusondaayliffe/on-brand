@@ -1,0 +1,3 @@
+:root { --font-body: "Inter", sans-serif; --size-heading: 2rem; }
+body { font-family: var(--font-body); font-size: var(--size-body, 16px); }
+h1 { font-size: var(--size-heading); font-family: var(--not-set); }
