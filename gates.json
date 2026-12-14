@@ -1,6 +1,6 @@
 {
   "_note": "Each feature here stays off until its case in tests/live/cases.json passes. Only change a value after a recorded pass.",
-  "image_ai_review": false,
+  "image_ai_review": true,
   "voice_check": true,
-  "pointer_line": false
+  "pointer_line": true
 }
