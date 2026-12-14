@@ -64,8 +64,8 @@ Each feature in `gates.json` stays off until its live test passes. Each test run
 | Feature | State |
 | :-- | :-- |
 | voice_check | On. Passed 3 of 3 runs on 2026-12-14. |
-| pointer_line | Off. Needs a rerun in an interactive session. |
-| image_ai_review | Off. Needs a test with real images. |
+| pointer_line | On. Passed 3 of 3 runs for each of two brands on 2026-12-14. |
+| image_ai_review | On. Passed 3 of 3 runs on 2026-12-14. |
 
 ## Tests
 

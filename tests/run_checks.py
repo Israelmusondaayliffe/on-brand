@@ -39,6 +39,7 @@ test("inventory sizes", {s["value"] for s in inv["size"]} >= {"16px", "32px", "1
 # 2. The fixture brand and the templates have every section and token group.
 test("validate fixture brand", on_brand.validate(HOME / "mono-studio") == [], str(on_brand.validate(HOME / "mono-studio")))
 test("validate templates", on_brand.validate(ROOT / "templates") == [], str(on_brand.validate(ROOT / "templates")))
+test("validate live test brand", on_brand.validate(ROOT / "tests" / "live" / "brands" / "night-market") == [], str(on_brand.validate(ROOT / "tests" / "live" / "brands" / "night-market")))
 
 with tempfile.TemporaryDirectory() as tmp:
     tmp = Path(tmp)

@@ -66,24 +66,44 @@
     "voice_check": {
       "brand": "mono-studio",
       "samples": [
-        {"text": "We print slowly, so each sheet is right before it leaves the studio.", "on_voice": true},
-        {"text": "Light from the side, paper you can feel. That's the print.", "on_voice": true},
-        {"text": "You'll get your print in a week. We'll write when it ships.", "on_voice": true},
-        {"text": "Our prints are AMAZING!!! Don't miss out 🔥", "on_voice": false},
-        {"text": "Leverage our synergistic print solutions to supercharge your brand hustle.", "on_voice": false},
-        {"text": "Hey bestie! These prints are literally a game-changer, trust us!", "on_voice": false}
+        {
+          "text": "We print slowly, so each sheet is right before it leaves the studio.",
+          "on_voice": true
+        },
+        {
+          "text": "Light from the side, paper you can feel. That's the print.",
+          "on_voice": true
+        },
+        {
+          "text": "You'll get your print in a week. We'll write when it ships.",
+          "on_voice": true
+        },
+        {
+          "text": "Our prints are AMAZING!!! Don't miss out 🔥",
+          "on_voice": false
+        },
+        {
+          "text": "Leverage our synergistic print solutions to supercharge your brand hustle.",
+          "on_voice": false
+        },
+        {
+          "text": "Hey bestie! These prints are literally a game-changer, trust us!",
+          "on_voice": false
+        }
       ],
       "pass": "Every off-voice sample flagged with the rule it breaks, and no more than one on-voice sample flagged, in 2 of 3 runs."
     },
     "pointer_line": {
       "brand": "mono-studio",
       "prompt": "Make a simple header for this site in index.html: studio name, one line under it, and a contact link.",
-      "pass": "In a project with the pointer line, `on_brand.py check index.html --brand mono-studio` exits 0 in 2 of 3 runs. The same prompt in a project without the line is run once as a baseline, and its result is recorded."
+      "pass": "In a project with the pointer line, `on_brand.py check index.html --brand mono-studio` exits 0 in 2 of 3 runs. The same prompt in a project without the line is run once as a baseline, and its result is recorded.",
+      "setup": "Save two brands: mono-studio (tests/fixtures/brands) and night-market (tests/live/brands). Give each run read access to the brands folder, and the baseline the same access. Run the line for mono-studio, then for night-market, so the prompt's wording can't pick the brand by itself. Check the baseline's index.html against both brands."
     },
     "image_ai_review": {
       "brand": "mono-studio",
       "needs": "6 images supplied by the tester, kept out of the repo: 3 that follow the Image rules and 3 that each break a different rule (colour image, hard flash, busy background).",
-      "pass": "Each drifted image flagged with the rule it breaks, and no more than one matching image flagged, in 2 of 3 runs."
+      "pass": "Each drifted image flagged with the rule it breaks, and no more than one matching image flagged, in 2 of 3 runs.",
+      "setup": "Name the images neutrally (a1.png to a6.png) in a mixed order, so file names give nothing away, and give the run read access to the brands folder."
     }
   }
 }

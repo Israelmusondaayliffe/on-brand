@@ -22,7 +22,7 @@ import re
 import sys
 from pathlib import Path
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 RULES_SECTIONS = ["## Visual", "## Image", "## Voice", "## Sources"]
 WEB_SUFFIXES = {".html", ".htm", ".css", ".svg"}
 GENERIC_FAMILIES = {
