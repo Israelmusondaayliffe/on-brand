@@ -1,0 +1,12 @@
+{
+  "name": "on-brand",
+  "interface": { "displayName": "On Brand" },
+  "plugins": [
+    {
+      "name": "on-brand",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

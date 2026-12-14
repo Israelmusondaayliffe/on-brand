@@ -1,0 +1,6 @@
+interface:
+  display_name: "Brand Builder"
+  short_description: "Build a brand by interview and save it"
+  default_prompt: "Use $on-brand-builder to build a brand for my studio."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Brand Check"
+  short_description: "Check HTML, CSS and SVG against the brand"
+  default_prompt: "Use $on-brand-check to check this page is on brand."
+policy:
+  allow_implicit_invocation: true

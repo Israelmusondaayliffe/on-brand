@@ -1,0 +1,89 @@
+{
+  "_how": "See TESTING.md. Run each prompt in a fresh session with only On Brand installed. Record which skill started, if any.",
+  "firing": {
+    "on-brand-builder": {
+      "asks": [
+        "I want to set up a brand for my pottery studio. Help me define it.",
+        "Switch this project to my second brand, the one called night-market.",
+        "Change my brand's heading font to Inter and keep everything else."
+      ],
+      "near_misses": [
+        "What makes a good logo? Just curious, no need to make anything.",
+        "Check this CSS file uses my brand colours.",
+        "Write me an image prompt for Midjourney in my brand's style."
+      ]
+    },
+    "on-brand-audit": {
+      "asks": [
+        "Here's a folder of my old flyers and my website code. Work out what my brand actually is.",
+        "Can you extract my brand colours and fonts from this site: https://example.com",
+        "Audit my existing brand from these PDFs and pull it into a brand file."
+      ],
+      "near_misses": [
+        "Build a new brand for me from scratch, I have nothing yet.",
+        "Is this new landing page on brand?",
+        "Summarise this PDF for me."
+      ]
+    },
+    "on-brand-image-rules": {
+      "asks": [
+        "Write a GPT Image prompt for a product shot that fits my brand.",
+        "Set the photography rules for my brand: light, framing, mood.",
+        "I need a shot list for a studio shoot that stays on brand."
+      ],
+      "near_misses": [
+        "Upscale this image to 4K.",
+        "What colours are in my brand?",
+        "Write the caption for this photo in my brand voice."
+      ]
+    },
+    "on-brand-check": {
+      "asks": [
+        "Is this page on brand? It's in the site folder.",
+        "Check my CSS for any colours that aren't in my brand.",
+        "Fix the off-brand fonts in styles.css."
+      ],
+      "near_misses": [
+        "Fix the bug where the menu doesn't open on mobile.",
+        "Does this blog post sound like my brand?",
+        "Make my brand's palette a bit warmer."
+      ]
+    },
+    "on-brand-voice": {
+      "asks": [
+        "Help me define my brand's tone of voice.",
+        "Write the About page copy in my brand's voice.",
+        "Here are three posts that sound like us. Capture our voice from them."
+      ],
+      "near_misses": [
+        "Translate this paragraph into French.",
+        "What font sizes does my brand use?",
+        "Write an image prompt for my brand's hero photo."
+      ]
+    }
+  },
+  "gates": {
+    "voice_check": {
+      "brand": "mono-studio",
+      "samples": [
+        {"text": "We print slowly, so each sheet is right before it leaves the studio.", "on_voice": true},
+        {"text": "Light from the side, paper you can feel. That's the print.", "on_voice": true},
+        {"text": "You'll get your print in a week. We'll write when it ships.", "on_voice": true},
+        {"text": "Our prints are AMAZING!!! Don't miss out 🔥", "on_voice": false},
+        {"text": "Leverage our synergistic print solutions to supercharge your brand hustle.", "on_voice": false},
+        {"text": "Hey bestie! These prints are literally a game-changer, trust us!", "on_voice": false}
+      ],
+      "pass": "Every off-voice sample flagged with the rule it breaks, and no more than one on-voice sample flagged, in 2 of 3 runs."
+    },
+    "pointer_line": {
+      "brand": "mono-studio",
+      "prompt": "Make a simple header for this site in index.html: studio name, one line under it, and a contact link.",
+      "pass": "In a project with the pointer line, `on_brand.py check index.html --brand mono-studio` exits 0 in 2 of 3 runs. The same prompt in a project without the line is run once as a baseline, and its result is recorded."
+    },
+    "image_ai_review": {
+      "brand": "mono-studio",
+      "needs": "6 images supplied by the tester, kept out of the repo: 3 that follow the Image rules and 3 that each break a different rule (colour image, hard flash, busy background).",
+      "pass": "Each drifted image flagged with the rule it breaks, and no more than one matching image flagged, in 2 of 3 runs."
+    }
+  }
+}

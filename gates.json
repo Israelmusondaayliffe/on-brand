@@ -1,0 +1,6 @@
+{
+  "_note": "Each feature here stays off until its test in tests/gates/ passes. Only change a value after a recorded pass.",
+  "image_ai_review": false,
+  "voice_check": false,
+  "pointer_line": false
+}

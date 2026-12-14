@@ -1,0 +1,15 @@
+{
+  "clean.css": [],
+  "clean.html": [],
+  "clean.svg": [],
+  "planted.css": [
+    ["colour", "#ff0000"], ["colour", "rgb(18, 52, 86)"], ["font", "Comic Sans MS"],
+    ["size", "13px"], ["colour", "tomato"], ["colour", "#3366cc"]
+  ],
+  "planted.html": [
+    ["size", "1.1rem"], ["colour", "hsl(210, 60%, 50%)"], ["font", "Georgia"]
+  ],
+  "planted.svg": [
+    ["colour", "#123456"], ["font", "Papyrus"], ["size", "11"]
+  ]
+}

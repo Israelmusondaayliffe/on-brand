@@ -1,0 +1,6 @@
+interface:
+  display_name: "Brand Voice"
+  short_description: "Set a brand's voice and write in it"
+  default_prompt: "Use $on-brand-voice to set my brand's voice."
+policy:
+  allow_implicit_invocation: true

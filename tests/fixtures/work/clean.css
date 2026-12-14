@@ -1,0 +1,6 @@
+/* Clean: every value comes from the brand. #ff0000 inside a comment is ignored. */
+:root { --ink: #000; --paper: #FFFFFF; --muted: rgb(102, 102, 102); }
+body { color: #000000; background: #fff; font-family: "Inter", sans-serif; font-size: 16px; }
+h1 { font-size: 2rem; font-family: Inter, system-ui; }
+small { font-size: 14px; color: hsl(0, 0%, 40%); }
+a { border-bottom: 1px solid currentColor; outline-color: transparent; }

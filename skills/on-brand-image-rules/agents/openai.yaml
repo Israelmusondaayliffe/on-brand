@@ -1,0 +1,6 @@
+interface:
+  display_name: "Image Rules"
+  short_description: "Brand image rules and prompts for any model"
+  default_prompt: "Use $on-brand-image-rules to write an on-brand image prompt."
+policy:
+  allow_implicit_invocation: true

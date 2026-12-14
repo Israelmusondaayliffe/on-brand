@@ -1,0 +1,8 @@
+{
+  "name": "on-brand",
+  "description": "on-brand: capture, keep and check a brand in Claude Code and Codex.",
+  "owner": { "name": "Israel Ayliffe" },
+  "plugins": [
+    { "name": "on-brand", "source": "./", "description": "Capture or build a brand, write image prompts from it, and check work against it." }
+  ]
+}

@@ -1,0 +1,4 @@
+body { color: #ff0000; }
+.card { background: rgb(18, 52, 86); font-family: "Comic Sans MS", cursive; }
+.note { font-size: 13px; border: 1px solid tomato; }
+:root { --accent: #3366cc; }

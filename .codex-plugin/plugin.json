@@ -1,0 +1,26 @@
+{
+  "name": "on-brand",
+  "version": "0.1.0",
+  "description": "Capture or build a brand, keep its visual, image and voice rules, write image prompts from them, and check work against them. Several brands, kept in one folder per user.",
+  "author": { "name": "Israel Ayliffe" },
+  "homepage": "https://github.com/Israelmusondaayliffe/on-brand",
+  "repository": "https://github.com/Israelmusondaayliffe/on-brand",
+  "license": "MIT",
+  "keywords": ["brand", "design tokens", "image prompts", "voice", "style guide", "check"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "On Brand",
+    "shortDescription": "Keep and check a brand",
+    "longDescription": "Captures a brand from files and a web page, or builds one by interview, and keeps its colours, type, image rules and voice in one folder per user. Writes image prompts for any named model from lasting photography and art rules, and checks HTML, CSS and SVG against the brand's exact values.",
+    "developerName": "Israel Ayliffe",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": [
+      "Build a brand for my studio",
+      "Capture my brand from this folder",
+      "Check this page is on brand"
+    ],
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  }
+}
